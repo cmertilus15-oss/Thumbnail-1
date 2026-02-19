@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anatomía Inmune: Bazo y Timo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,700&family=Montserrat:wght@200&display=swap');
+
+        :root {
+            --paper: #f0ede4;
+            --sage: #7a8a6e;
+            --amber: #c29363;
+            --blood: #8b4a4a;
+            --glow: rgba(255, 230, 180, 0.4);
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            background-color: var(--paper);
+            overflow: hidden;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Lienzo Principal con textura de grano */
+        .canvas {
+            position: relative;
+            width: 100vw; height: 100vh;
+            background: radial-gradient(circle at 50% 50%, #fff9f0 0%, #e0dbc9 100%);
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .canvas::after {
+            content: "";
+            position: absolute; inset: 0;
+            background-image: url('https://www.transparenttextures.com/patterns/natural-paper.png');
+            opacity: 0.6; pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Filtros SVG para efecto acuarela */
+        .watercolor-filter { width: 0; height: 0; position: absolute; }
+
+        /* Órganos con efecto de dispersión */
+        .organ {
+            position: absolute;
+            filter: url(#watercolor-blur);
+            opacity: 0.85;
+            mix-blend-mode: multiply;
+        }
+
+        #spleen {
+            width: 350px;
+            fill: var(--blood);
+            transform: translate(-140px, 30px) rotate(-12deg);
+            filter: drop-shadow(0 0 15px rgba(139, 74, 74, 0.3)) url(#watercolor-blur);
+            animation: organic-float 12s infinite ease-in-out;
+        }
+
+        #thymus {
+            width: 260px;
+            fill: var(--sage);
+            transform: translate(160px, -60px) rotate(8deg);
+            filter: drop-shadow(0 0 15px rgba(122, 138, 110, 0.3)) url(#watercolor-blur);
+            animation: organic-float 15s infinite ease-in-out reverse;
+        }
+
+        /* Glow Atmosférico */
+        .main-glow {
+            position: absolute;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+            mix-blend-mode: screen;
+            pointer-events: none;
+            z-index: 5;
+            animation: glow-pulse 6s infinite ease-in-out;
+        }
+
+        /* Botón de Play Pictográfico (Estilo Dibujo) */
+        .play-btn {
+            position: relative;
+            z-index: 100;
+            width: 120px; height: 120px;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .play-btn:hover { transform: scale(1.15) rotate(5deg); }
+
+        .play-ring {
+            position: absolute;
+            width: 100%; height: 100%;
+            border: 1px solid var(--amber);
+            border-radius: 50%;
+            opacity: 0.5;
+            box-shadow: 0 0 20px rgba(194, 147, 99, 0.2);
+        }
+
+        .play-icon {
+            width: 0; height: 0;
+            border-top: 18px solid transparent;
+            border-bottom: 18px solid transparent;
+            border-left: 28px solid var(--amber);
+            margin-left: 10px;
+            filter: drop-shadow(0 0 5px var(--amber));
+        }
+
+        /* Línea de Tiempo Cinematográfica */
+        .timeline-container {
+            position: absolute;
+            bottom: 80px;
+            width: 70%;
+            z-index: 60;
+        }
+
+        .timeline-line {
+            width: 100%; height: 1px;
+            background: linear-gradient(to right, transparent, var(--amber), transparent);
+            opacity: 0.6;
+        }
+
+        .marker {
+            position: absolute;
+            top: -4px;
+            width: 10px; height: 10px;
+            background: var(--amber);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--amber);
+            animation: marker-move 20s infinite linear;
+        }
+
+        @keyframes organic-float {
+            0%, 100% { transform: translate(-140px, 30px) rotate(-12deg) scale(1); }
+            50% { transform: translate(-130px, -10px) rotate(-8deg) scale(1.05); }
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.2); }
+        }
+
+        @keyframes marker-move {
+            0% { left: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { left: 100%; opacity: 0; }
+        }
+
+        .ui-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 8px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            opacity: 0.4;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Filtros SVG para textura biológica -->
+    <svg class="watercolor-filter">
+        <filter id="watercolor-blur">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" result="noise" />
+            <feDisplacementMap in="blur" in2="noise" scale="15" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+    </svg>
+
+    <div class="canvas">
+        <!-- Glow Principal -->
+        <div class="main-glow"></div>
+
+        <!-- Partículas de polvo simuladas -->
+        <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#c29363 1px, transparent 1px); background-size: 50px 50px;"></div>
+
+        <!-- Contenedor de Órganos -->
+        <div class="relative flex items-center justify-center w-full h-full overflow-visible">
+            
+            <!-- Bazo (Forma más orgánica) -->
+            <svg id="spleen" class="organ" viewBox="0 0 200 200">
+                <path d="M50,120 C30,80 60,30 110,40 C160,50 180,100 150,140 C120,180 70,160 50,120 Z" />
+            </svg>
+
+            <!-- Timo (Forma más orgánica) -->
+            <svg id="thymus" class="organ" viewBox="0 0 200 200">
+                <path d="M80,40 C110,20 140,40 130,80 C120,120 150,160 100,170 C50,160 70,120 80,40 Z" />
+            </svg>
+
+            <!-- Botón Play -->
+            <div class="play-btn" onclick="this.style.opacity=0">
+                <div class="play-ring"></div>
+                <div class="play-icon"></div>
+            </div>
+        </div>
+
+        <!-- Línea de Tiempo Cinematográfica -->
+        <div class="timeline-container flex flex-col items-center">
+            <div class="relative w-full h-[10px] mb-4">
+                <div class="timeline-line"></div>
+                <div class="marker"></div>
+            </div>
+            <div class="flex justify-between w-full ui-text">
+                <span>Microscopía V.04</span>
+                <span>Análisis Bio-Fluorescente</span>
+                <span>Proceso T-Cell</span>
+            </div>
+        </div>
+
+        <!-- Detalles de Esquina -->
+        <div class="absolute top-12 left-12 ui-text">
+            Sist. Inmunitario / 2026
+        </div>
+        <div class="absolute top-12 right-12 ui-text text-right">
+            00:42:15<br>REC ●
+        </div>
+    </div>
+
+    <script>
+        // Interactividad suave con el ratón
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 40;
+            const y = (e.clientY / window.innerHeight - 0.5) * 40;
+            
+            document.querySelector('#spleen').style.transform = `translate(${x - 140}px, ${y + 30}px) rotate(-12deg)`;
+            document.querySelector('#thymus').style.transform = `translate(${-x + 160}px, ${-y - 60}px) rotate(8deg)`;
+            document.querySelector('.main-glow').style.transform = `translate(${x * 0.5}px, ${y * 0.5}px)`;
+        });
+    </script>
+</body>
+</html>
